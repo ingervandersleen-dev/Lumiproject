@@ -1,0 +1,66 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+} /* 1. Basis instellingen voor het hele scherm */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden; /* Zorgt dat je niet kunt scrollen */
+  background-color: black;
+  font-family: sans-serif;
+}
+
+/* 2. De container vult ALTIJD het volledige venster */
+#image-display {
+  position: fixed; /* Blijft op zijn plek, ook bij bewegen */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+}
+
+/* 3. De afbeelding vult het scherm volledig (Wallpaper effect) */
+#image-display img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Vult het scherm volledig zonder vervorming */
+  transition: opacity 0.5s ease-in-out;
+}
+
+/* 4. De tekstbalk onderaan */
+#prediction {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: white;
+  font-size: 18px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  z-index: 10;
+  background-color: rgba(0, 0, 0, 0.4); /* Subtiele balk voor leesbaarheid */
+  padding: 10px 0;
+}
+
+/* 5. De webcam onzichtbaar maken maar werkend houden */
+#webcam-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Extra animatie hulpje */
+.fade-out {
+  opacity: 0;
+}
